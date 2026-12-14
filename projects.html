@@ -30,7 +30,7 @@
   Repositories include reproduction scripts (<code>reproduce_paper.py</code>, <code>run_all.sh</code>) where applicable.</p>
 
   <!-- ================= Group 1 ================= -->
-  <h2>Energy-Efficient Wi-Fi, from Simulation to Hardware — Texas State University (2024–present)</h2>
+  <h2>Energy-Efficient Wi-Fi, from Simulation to Hardware — Texas State (2024–present)</h2>
 
   <article class="project">
     <div>
@@ -55,7 +55,7 @@
       <p class="stack"><strong>Stack:</strong> Morse Micro MM6108, OpenWrt, FreeRTOS, Raspberry Pi, Python, Wireshark/tshark.</p>
     </div>
     <figure>
-      <img src="assets/img/halow_bench.jpg" alt="The Wi-Fi HaLow testbed, from the demo video: six stations numbered 1 to 6 at the back; in front, the access point and the sniffer with the host between them, and the live dashboard on a laptop" loading="lazy">
+      <a href="assets/img/halow_bench.jpg" target="_blank" rel="noopener"><img src="assets/img/halow_bench.jpg" alt="The Wi-Fi HaLow testbed, from the demo video: six stations numbered 1 to 6 at the back; in front, the access point and the sniffer with the host between them, and the live dashboard on a laptop" loading="lazy"></a>
     </figure>
   </article>
 
@@ -83,7 +83,7 @@
         in 89% of scenarios, while reclaiming slightly less harvested energy.
       </p>
       <figure class="inline">
-        <img src="assets/img/mobiarch_beacon_interval.jpg" alt="One beacon interval of 102.4 ms: after the beacon, a power delivery window (PDW), then TWT service periods SP1 to SP3 and a residual period before the next beacon" loading="lazy">
+        <a href="assets/img/mobiarch_beacon_interval.jpg" target="_blank" rel="noopener"><img src="assets/img/mobiarch_beacon_interval.jpg" alt="One beacon interval of 102.4 ms: after the beacon, a power delivery window (PDW), then TWT service periods SP1 to SP3 and a residual period before the next beacon" loading="lazy"></a>
       </figure>
       <p class="stack"><strong>Stack:</strong> C++ (ns-3 3.44, ns3-ai), Python (Stable-Baselines3 PPO, LSTM policy), PowerCast datasheet model.</p>
     </div>
@@ -101,7 +101,7 @@
       </div>
       <p>
         Wi-Fi networks serving heterogeneous IoT and multimedia devices suffer from CSMA contention,
-        resulting in performance anomaly and excessive energy use. Target Wake Time (TWT) improves this
+        which leads to the performance anomaly and excessive energy use. Target Wake Time (TWT) improves this
         by slicing the beacon interval into non-overlapping service periods (SPs) and assigning one or
         more stations to each SP. However, optimal 802.11ax TWT scheduling is NP-hard
         (about 2.8 × 10<sup>14</sup> configurations for 16 stations). To solve this, I developed an end-to-end RL
@@ -111,13 +111,13 @@
         space and three reward presets. Against an analytical M/D/1 baseline:
         <strong>−44% energy, +18% throughput, −73% packet drops</strong> (MLP-PPO, energy preset) and
         <strong>−77% drops</strong> (LSTM-PPO, queue preset). Because observations are restricted to
-        standard BSR and 802.11k statistics, the scheduler is deployable on existing APs with no firmware
-        changes.
+        standard BSR and 802.11k statistics, the scheduler needs no new signaling or measurements from the
+        stations.
       </p>
       <p class="stack"><strong>Stack:</strong> C++ (ns-3 3.44), Python, Stable-Baselines3 PPO, ns3-ai shared memory, one-shot build→train→evaluate pipeline.</p>
     </div>
     <figure>
-      <img src="assets/img/twt_allocation.jpg" alt="TWT window allocation across two beacon intervals: 16 stations grouped into service periods SP1 to SP4 within beacon interval n, with the scheduler reassigning stations into different groups and service periods in interval n+1, and CSMA/CA windows left for legacy devices" loading="lazy">
+      <a href="assets/img/twt_allocation.jpg" target="_blank" rel="noopener"><img src="assets/img/twt_allocation.jpg" alt="TWT window allocation across two beacon intervals: 16 stations grouped into service periods SP1 to SP4 within beacon interval n, with the scheduler reassigning stations into different groups and service periods in interval n+1, and CSMA/CA windows left for legacy devices" loading="lazy"></a>
     </figure>
   </article>
 
@@ -140,8 +140,8 @@
         body of work formalized five criteria for a good <em>Continuous Encryption
         Function</em> (CEF), proved prior candidates (random projection, dynamic random projection,
         index-of-max hashing, higher-order polynomials) each fail at least one, and introduced the
-        <strong>SVD-CEF family</strong>, which is nonlinear encryption built from SVDs of randomly
-        modulated feature matrices. Applied in two domains: (1) <strong>UAV-to-ground physical-layer
+        <strong>SVD-CEF family</strong>, a nonlinear encryption built from SVDs of randomly
+        modulated feature matrices. It was applied in two domains: (1) <strong>UAV-to-ground physical-layer
         encryption</strong> (symbol and constellation hiding, provably robust against ML-equipped
         eavesdroppers); and (2) <strong>secret-key generation via encryption-before-quantization</strong>
         with adaptive fractional quantization. Against direct quantization, key generation achieved a
@@ -151,7 +151,7 @@
       <p class="stack"><strong>Stack:</strong> Python, MATLAB, multipath/Rician channel models, NIST test suite, Reed-Solomon ECC.</p>
     </div>
     <figure>
-      <img src="assets/img/u2g_channel.jpg" alt="UAV-to-ground channel scenario with line-of-sight and non-line-of-sight paths and an eavesdropper" loading="lazy">
+      <a href="assets/img/u2g_channel.jpg" target="_blank" rel="noopener"><img src="assets/img/u2g_channel.jpg" alt="UAV-to-ground channel scenario with line-of-sight and non-line-of-sight paths and an eavesdropper" loading="lazy"></a>
     </figure>
   </article>
 
@@ -171,13 +171,13 @@
         pilots), Maurer's bounds, and random-matrix theory, this work derived closed-form upper/lower
         SKC bounds and characterized the first-order (∝ log SNR) and SNR-invariant second-order terms.
         The key result is that <strong>a positive secret-key rate is achievable even when the
-        eavesdropper has more antennas and better SNR</strong>, overturning the conventional wiretap
-        pessimism, with analytical and Monte-Carlo results matching across regimes.
+        eavesdropper has more antennas and better SNR</strong>, with analytical and Monte-Carlo results
+        matching across regimes.
       </p>
       <p class="stack"><strong>Stack:</strong> Python (NumPy), gradient/conjugate-gradient solvers, Monte-Carlo validation.</p>
     </div>
     <figure>
-      <img src="assets/img/mimo_channel.jpg" alt="MIMO channel model: Alice and Bob with multiple antennas exchanging probes while Eve observes" loading="lazy">
+      <a href="assets/img/mimo_channel.jpg" target="_blank" rel="noopener"><img src="assets/img/mimo_channel.jpg" alt="MIMO channel model: Alice and Bob with multiple antennas exchanging probes while Eve observes" loading="lazy"></a>
     </figure>
   </article>
 
@@ -187,6 +187,7 @@
       <div class="badges">
         <span class="badge">Ph.D. Dissertation Ch. 6</span>
         <a class="badge repo" href="https://github.com/ahmedmaksud/MC-STEEP" target="_blank" rel="noopener">Code ↗</a>
+        <a class="badge repo" href="https://github.com/ahmedmaksud/MC-STEEP/blob/main/MC_STEEP-poster.pdf" target="_blank" rel="noopener">Poster ↗</a>
       </div>
       <p>
         STEEP (Secret Transmission by Echoing Encrypted Probes) achieves positive secrecy over
@@ -204,7 +205,7 @@
       <p class="stack"><strong>Stack:</strong> Python OFDM evaluation harness, convex/joint-resource optimization.</p>
     </div>
     <figure>
-      <img src="assets/img/mcsteep_system.png" alt="MC-STEEP system model: Alice and Bob exchanging multi-carrier probes and echoes while a multi-antenna Eve observes" loading="lazy">
+      <a href="assets/img/mcsteep_system.png" target="_blank" rel="noopener"><img src="assets/img/mcsteep_system.png" alt="MC-STEEP system model: Alice and Bob exchanging multi-carrier probes and echoes while a multi-antenna Eve observes" loading="lazy"></a>
     </figure>
   </article>
 
@@ -215,7 +216,7 @@
     <div>
       <h3>ns-3 RF Energy-Harvesting Modules</h3>
       <div class="badges">
-        <a class="badge repo" href="https://github.com/ahmedmaksud/Powercast-Energy-Harvester-NS3" target="_blank" rel="noopener">ns-3 modules ↗</a>
+        <a class="badge repo" href="https://github.com/ahmedmaksud/Powercast-Energy-Harvester-NS3" target="_blank" rel="noopener">Harvester model ↗</a>
       </div>
       <p>
         ns-3 had no realistic RF energy-harvesting hardware model and no standards-compliant MAC
@@ -230,7 +231,7 @@
       <p class="stack"><strong>Stack:</strong> C++ (ns-3 3.44), ns-3 source patches, PCAP capture + Python analyzer.</p>
     </div>
     <figure>
-      <img src="assets/img/harvester_capacitor.png" alt="Capacitor voltage of a harvesting station over time: harvest ramps charge the capacitor toward its safety limit, transmissions discharge it, with voltage-class thresholds, deep-discharge protection, and RX/TX-confirmed/TX-blocked periods marked" loading="lazy">
+      <a href="assets/img/harvester_capacitor.png" target="_blank" rel="noopener"><img src="assets/img/harvester_capacitor.png" alt="Capacitor voltage of a harvesting station over time: harvest ramps charge the capacitor toward its safety limit, transmissions discharge it, with voltage-class thresholds, deep-discharge protection, and RX/TX-confirmed/TX-blocked periods marked" loading="lazy"></a>
     </figure>
   </article>
 
@@ -241,6 +242,7 @@
         <a class="badge repo" href="https://github.com/ahmedmaksud/NS3-NS3AI--installation-and-tests" target="_blank" rel="noopener">Installer ↗</a>
         <a class="badge repo" href="https://github.com/ahmedmaksud/NS3-Python-Bindings-Wrapper" target="_blank" rel="noopener">Bindings wrapper ↗</a>
         <a class="badge repo" href="https://github.com/ahmedmaksud/NS3AI-first-test" target="_blank" rel="noopener">Bootstrap example ↗</a>
+        <a class="badge repo" href="https://github.com/ahmedmaksud/NS3-first-WiFi-test" target="_blank" rel="noopener">Wi-Fi simulation ↗</a>
       </div>
       <p>
         Bridging ns-3 (C++) to Python ML agents is a recurring blocker with fragile installs and
@@ -259,7 +261,7 @@
     <div>
       <h3>4th-Order 2.4 GHz Bandpass Filter — S-Parameter Analysis</h3>
       <div class="badges">
-        <span class="badge">RFIC design</span>
+        <span class="badge">RF filter design</span>
         <a class="badge repo" href="https://github.com/ahmedmaksud/RF-bandpass" target="_blank" rel="noopener">Code ↗</a>
       </div>
       <p>
@@ -273,7 +275,7 @@
       <p class="stack"><strong>Stack:</strong> ngspice, MATLAB, S-parameter analysis (ABCD).</p>
     </div>
     <figure>
-      <img src="assets/img/bpf_sparams.png" alt="ngspice S-parameters of the 4th-order band-pass filter: S21 peaks near 2.4 GHz with steep skirts falling to about -110 dB at 1 GHz and -89 dB at 4 GHz, while S11 stays below -10 dB across the passband with a deep null near -58 dB at 2.37 GHz" loading="lazy">
+      <a href="assets/img/bpf_sparams.png" target="_blank" rel="noopener"><img src="assets/img/bpf_sparams.png" alt="ngspice S-parameters of the 4th-order band-pass filter: S21 peaks near 2.4 GHz with steep skirts falling to about -110 dB at 1 GHz and -89 dB at 4 GHz, while S11 stays below -10 dB across the passband with a deep null near -58 dB at 2.37 GHz" loading="lazy"></a>
     </figure>
   </article>
 

@@ -335,7 +335,7 @@ footer .wrap {
   .hero { flex-direction: column-reverse; gap: 20px; }
   .hero img.portrait { width: 150px; }
   .stats { grid-template-columns: 1fr; }
-  .project { grid-template-columns: 1fr; gap: 16px; }
+  .project, .project.bigfig { grid-template-columns: 1fr; gap: 16px; }
   .project figure { max-width: 420px; }
   nav.topnav ul { gap: 14px; }
   nav.topnav .brand { display: none; }

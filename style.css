@@ -239,9 +239,9 @@ ul.news .date {
   background: #fff;
 }
 
-/* a second, wide figure inside a card's text column (e.g., a timing diagram) */
-.project figure.inline { margin: 14px 0 0; }
-.project figure.inline img { width: auto; max-width: 100%; }
+/* two figures stacked in a card's figure column */
+.project figure.pair a { display: block; }
+.project figure.pair a + a { margin-top: 12px; }
 
 .project p { margin: 10px 0 0; font-size: 15.5px; }
 

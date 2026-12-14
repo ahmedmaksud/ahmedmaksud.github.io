@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Projects — Ahmed Maksud</title>
-  <meta name="description" content="Research projects by Ahmed Maksud: RL-based TWT scheduling for IEEE 802.11ax, RF energy harvesting in ns-3, SVD-CEF physical-layer security, MIMO secret-key capacity, OFDM secrecy optimization, RFIC filter design.">
+  <meta name="description" content="Research projects by Ahmed Maksud: deep-RL TWT scheduling for IEEE 802.11ax, TWT and RF energy-harvesting co-design, over-the-air TWT on Wi-Fi HaLow hardware, SVD-CEF physical-layer security, MIMO secret-key capacity, OFDM secrecy optimization, ns-3 tools, RF filter design.">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -26,11 +26,71 @@
 <main class="wrap">
 
   <h1>Projects</h1>
-  <p class="muted">Research projects with published papers, open-source code, or both.
+  <p class="muted">Research projects with published papers, open-source code, or both, and a Wi-Fi HaLow testbed with a public demo.
   Repositories include reproduction scripts (<code>reproduce_paper.py</code>, <code>run_all.sh</code>) where applicable.</p>
 
   <!-- ================= Group 1 ================= -->
-  <h2>Wi-Fi Systems &amp; Machine Learning — Texas State University (2024–present)</h2>
+  <h2>Energy-Efficient Wi-Fi, from Simulation to Hardware — Texas State University (2024–present)</h2>
+
+  <article class="project">
+    <div>
+      <h3>Over-the-Air TWT Scheduling on Wi-Fi HaLow Hardware</h3>
+      <div class="badges">
+        <a class="badge repo" href="https://txst-shine-lab.github.io/halow-twt-demo/" target="_blank" rel="noopener">Demo page ↗</a>
+      </div>
+      <p>
+        A TWT scheduler that works in simulation still has to work on commodity radios, where the
+        access point's own records cannot show whether a station keeps the schedule it was given.
+        In stock Wi-Fi HaLow software, TWT is negotiated only once, at association: the station
+        proposes its own schedule and keeps it for the life of the link. On SHINe Lab's IEEE 802.11ah
+        testbed (Morse Micro MM6108 radios at 908 MHz; an access point and an independent passive
+        sniffer on OpenWrt; six stations on FreeRTOS), I extended the TWT logic in the access point's
+        driver and the stations' MAC library, so that the access point sets and changes each station's
+        schedule over the air without re-association. Every result is checked against the sniffer's
+        capture, not the access point's own state. With six stations, <strong>97.5–98% of the data
+        falls within its assigned service period</strong>. The ns-3-trained scheduler is now deployed
+        on the bench and under test; a walkthrough, a replay of the live dashboard and a five-minute
+        video are on the demo page.
+      </p>
+      <p class="stack"><strong>Stack:</strong> Morse Micro MM6108, OpenWrt, FreeRTOS, Raspberry Pi, Python, Wireshark/tshark.</p>
+    </div>
+    <figure>
+      <img src="assets/img/halow_bench.jpg" alt="The Wi-Fi HaLow testbed, from the demo video: six stations numbered 1 to 6 at the back; in front, the access point and the sniffer with the host between them, and the live dashboard on a laptop" loading="lazy">
+    </figure>
+  </article>
+
+  <article class="project">
+    <div>
+      <h3>Co-Designing TWT Scheduling and RF Energy Harvesting for Wi-Fi</h3>
+      <div class="badges">
+        <a class="badge repo" href="https://github.com/ahmedmaksud/PowerCast-TWT-DRL-DynamicTraffic--MobiArch26" target="_blank" rel="noopener">ACM MobiArch 2026 ↗</a>
+      </div>
+      <p>
+        Battery-free stations that harvest RF energy convert only a small fraction of the access
+        point's transmit power, so they risk running out of energy and lose airtime to stations that
+        need none. The access point that schedules TWT service periods also controls this harvest, yet
+        the two are usually studied apart, with idealized harvesters. This work co-designs them: a
+        deep-RL scheduler at the access point jointly sets the TWT schedule, the station-to-group
+        assignment and a power delivery window right after the beacon, in which the access point
+        transmits so that sleeping harvesters can store charge. The harvesters follow a
+        datasheet-accurate ns-3 model of the PowerCast P21XXCSR, and the access point decides from
+        protocol-compliant signals alone, without knowing which stations harvest. Because the reward for
+        delivering power arrives late, an asymmetric critic sees the true energy state during training
+        only, while the recurrent α-fair actor needs nothing beyond what an access point observes.
+        Against a principled online M/D/1 scheduler, the energy-constrained devices consume
+        <strong>1.9x less energy</strong> and get <strong>2.8x more of their demand served per
+        joule</strong>, Jain fairness rises from 0.77 to 0.88, and the scheduler wins the α-fair welfare
+        in 89% of scenarios, while reclaiming slightly less harvested energy.
+      </p>
+      <figure class="inline">
+        <img src="assets/img/mobiarch_beacon_interval.jpg" alt="One beacon interval of 102.4 ms: after the beacon, a power delivery window (PDW), then TWT service periods SP1 to SP3 and a residual period before the next beacon" loading="lazy">
+      </figure>
+      <p class="stack"><strong>Stack:</strong> C++ (ns-3 3.44, ns3-ai), Python (Stable-Baselines3 PPO, LSTM policy), PowerCast datasheet model.</p>
+    </div>
+    <figure>
+      <a href="assets/img/mobiarch_system_model.jpg" target="_blank" rel="noopener"><img src="assets/img/mobiarch_system_model.jpg" alt="System model: an access point in a 14 m by 14 m room, with RF energy-harvesting devices in an annulus around it and IoT, camera, voice and video stations elsewhere; the device classes and deployment parameters are listed beside it" loading="lazy"></a>
+    </figure>
+  </article>
 
   <article class="project bigfig">
     <div>
@@ -44,7 +104,7 @@
         resulting in performance anomaly and excessive energy use. Target Wake Time (TWT) improves this
         by slicing the beacon interval into non-overlapping service periods (SPs) and assigning one or
         more stations to each SP. However, optimal 802.11ax TWT scheduling is NP-hard
-        (≈10<sup>30</sup> configurations for 32 stations). To solve this, I developed an end-to-end RL
+        (about 2.8 × 10<sup>14</sup> configurations for 16 stations). To solve this, I developed an end-to-end RL
         scheduler in an ns-3 simulator with a custom BSR Manager, Wi-Fi-stack patches for unilateral TWT,
         a C++↔Python bridge over ns3-ai shared memory, and PPO agents (MLP and LSTM) trained on a
         208-dimensional <em>protocol-compliant</em> observation space with a 380-configuration action
@@ -59,50 +119,6 @@
     <figure>
       <img src="assets/img/twt_allocation.jpg" alt="TWT window allocation across two beacon intervals: 16 stations grouped into service periods SP1 to SP4 within beacon interval n, with the scheduler reassigning stations into different groups and service periods in interval n+1, and CSMA/CA windows left for legacy devices" loading="lazy">
     </figure>
-  </article>
-
-  <article class="project">
-    <div>
-      <h3>RF Energy Harvesting &amp; Power-Delivery MAC Coordination for IEEE 802.11</h3>
-      <div class="badges">
-        <a class="badge repo" href="https://github.com/ahmedmaksud/Powercast-Energy-Harvester-NS3" target="_blank" rel="noopener">ns-3 modules ↗</a>
-      </div>
-      <p>
-        ns-3 had no realistic RF energy-harvesting hardware model and no standards-compliant MAC
-        mechanism for power-delivery coordination, impeding research on battery-free IoT. I built two
-        complementary modules: (1) a datasheet-accurate <strong>PowerCast P21XXCSR-EVB Band-6
-        rectenna</strong> model (−40 to +15 dBm sensitivity, 0–85% efficiency curve, capacitor/voltage
-        classes, energy accounting, deep-discharge and overcharge protection with pre-TX validation)
-        and (2) <strong>IEEE 802.11 Category-127 vendor-specific action frames</strong> for
-        AP-broadcast power-delivery schedules with autonomous station-side parsing. Stations harvest,
-        schedule, and gate transmissions with hysteresis-based power management.
-      </p>
-      <p class="stack"><strong>Stack:</strong> C++ (ns-3 3.44), ns-3 source patches, PCAP capture + Python analyzer.</p>
-    </div>
-    <figure>
-      <img src="assets/img/harvester_capacitor.png" alt="Capacitor voltage of a harvesting station over time: harvest ramps charge the capacitor toward its safety limit, transmissions discharge it, with voltage-class thresholds, deep-discharge protection, and RX/TX-confirmed/TX-blocked periods marked" loading="lazy">
-    </figure>
-  </article>
-
-  <article class="project noimg">
-    <div>
-      <h3>ns-3 / ns3-ai Simulation Infrastructure</h3>
-      <div class="badges">
-        <a class="badge repo" href="https://github.com/ahmedmaksud/NS3-NS3AI--installation-and-tests" target="_blank" rel="noopener">Installer ↗</a>
-        <a class="badge repo" href="https://github.com/ahmedmaksud/NS3-Python-Bindings-Wrapper" target="_blank" rel="noopener">Bindings wrapper ↗</a>
-        <a class="badge repo" href="https://github.com/ahmedmaksud/NS3AI-first-test" target="_blank" rel="noopener">Bootstrap example ↗</a>
-      </div>
-      <p>
-        Bridging ns-3 (C++) to Python ML agents is a recurring blocker with fragile installs and
-        dependency conflicts. I built a reusable four-layer stack: a
-        one-shot installer for ns-3 3.44 + ns3-ai + Python 3.11 with dependency-conflict resolution
-        (TF/PyTorch ABI pinning), bootstrap examples with proper simulator scheduling, a real-time
-        Wi-Fi simulation with C++↔Python communication (8 mobile stations, log-distance + Nakagami
-        fading), and a Python-bindings wrapper exposing 23 environment and 9 action variables with
-        CSV logging. Downstream RL projects skip installation and IPC work entirely.
-      </p>
-      <p class="stack"><strong>Stack:</strong> Bash, C++, Python, ns3-ai shared memory, CMake.</p>
-    </div>
   </article>
 
   <!-- ================= Group 2 ================= -->
@@ -128,10 +144,11 @@
         modulated feature matrices. Applied in two domains: (1) <strong>UAV-to-ground physical-layer
         encryption</strong> (symbol and constellation hiding, provably robust against ML-equipped
         eavesdroppers); and (2) <strong>secret-key generation via encryption-before-quantization</strong>
-        with adaptive fractional quantization. Achieved a <strong>20 dB BER improvement</strong>
-        over direct quantization under RF impairments and <strong>passed NIST randomness tests</strong>.
+        with adaptive fractional quantization. Against direct quantization, key generation achieved a
+        <strong>20 dB BER improvement</strong> under RF impairments and a <strong>10x lower key error
+        rate</strong> at 30 dB SNR, and its keys <strong>passed NIST randomness tests</strong>.
       </p>
-      <p class="stack"><strong>Stack:</strong> Python, MATLAB, multipath/Rician channel models, NIST test suite, Reed-Solomon/Hamming ECC.</p>
+      <p class="stack"><strong>Stack:</strong> Python, MATLAB, multipath/Rician channel models, NIST test suite, Reed-Solomon ECC.</p>
     </div>
     <figure>
       <img src="assets/img/u2g_channel.jpg" alt="UAV-to-ground channel scenario with line-of-sight and non-line-of-sight paths and an eavesdropper" loading="lazy">
@@ -178,9 +195,11 @@
         and probing power. I formulated multi-carrier STEEP against a multi-antenna eavesdropper and
         analytically proved three optimal joint policies: (1) probe/echo carrier pairing,
         (2) receiver-side power allocation maximizing average achievable secrecy rate, and (3) a
-        compound two-sided allocation matching that rate at lower probing power. Result: <strong>~28% higher peak secrecy rate, matched at ~4 dB
-        lower probing power, sustaining up to ~83% of secret-key capacity</strong> where the classic
-        wiretap-channel rate is essentially zero against a multi-antenna eavesdropper.
+        compound two-sided allocation matching that rate at lower probing power. Result: at 15 dB echo
+        power, optimal pairing alone raises the peak secrecy rate <strong>about 2.8x</strong> over
+        unpaired carriers with uniform power, and <strong>about 5.1x</strong> with power allocation
+        added, where the classic wiretap-channel rate is essentially zero against a multi-antenna
+        eavesdropper.
       </p>
       <p class="stack"><strong>Stack:</strong> Python OFDM evaluation harness, convex/joint-resource optimization.</p>
     </div>
@@ -190,7 +209,51 @@
   </article>
 
   <!-- ================= Group 3 ================= -->
-  <h2>RF Hardware &amp; DSP</h2>
+  <h2>Simulation Tools, RF &amp; DSP</h2>
+
+  <article class="project">
+    <div>
+      <h3>ns-3 RF Energy-Harvesting Modules</h3>
+      <div class="badges">
+        <a class="badge repo" href="https://github.com/ahmedmaksud/Powercast-Energy-Harvester-NS3" target="_blank" rel="noopener">ns-3 modules ↗</a>
+      </div>
+      <p>
+        ns-3 had no realistic RF energy-harvesting hardware model and no standards-compliant MAC
+        mechanism for power-delivery coordination, impeding research on battery-free IoT. I built two
+        complementary modules: (1) a datasheet-accurate <strong>PowerCast P21XXCSR-EVB Band-6
+        rectenna</strong> model (−40 to +15 dBm sensitivity, 0–85% efficiency curve, capacitor/voltage
+        classes, energy accounting, deep-discharge and overcharge protection with pre-TX validation)
+        and (2) <strong>IEEE 802.11 Category-127 vendor-specific action frames</strong> for
+        AP-broadcast power-delivery schedules with autonomous station-side parsing. Stations harvest,
+        schedule, and gate transmissions with hysteresis-based power management.
+      </p>
+      <p class="stack"><strong>Stack:</strong> C++ (ns-3 3.44), ns-3 source patches, PCAP capture + Python analyzer.</p>
+    </div>
+    <figure>
+      <img src="assets/img/harvester_capacitor.png" alt="Capacitor voltage of a harvesting station over time: harvest ramps charge the capacitor toward its safety limit, transmissions discharge it, with voltage-class thresholds, deep-discharge protection, and RX/TX-confirmed/TX-blocked periods marked" loading="lazy">
+    </figure>
+  </article>
+
+  <article class="project noimg">
+    <div>
+      <h3>ns-3 / ns3-ai Simulation Infrastructure</h3>
+      <div class="badges">
+        <a class="badge repo" href="https://github.com/ahmedmaksud/NS3-NS3AI--installation-and-tests" target="_blank" rel="noopener">Installer ↗</a>
+        <a class="badge repo" href="https://github.com/ahmedmaksud/NS3-Python-Bindings-Wrapper" target="_blank" rel="noopener">Bindings wrapper ↗</a>
+        <a class="badge repo" href="https://github.com/ahmedmaksud/NS3AI-first-test" target="_blank" rel="noopener">Bootstrap example ↗</a>
+      </div>
+      <p>
+        Bridging ns-3 (C++) to Python ML agents is a recurring blocker with fragile installs and
+        dependency conflicts. I built a reusable four-layer stack: a
+        one-shot installer for ns-3 3.44 + ns3-ai + Python 3.11 with dependency-conflict resolution
+        (TF/PyTorch ABI pinning), bootstrap examples with proper simulator scheduling, a real-time
+        Wi-Fi simulation with C++↔Python communication (8 mobile stations, log-distance + Nakagami
+        fading), and a Python-bindings wrapper exposing 23 environment and 9 action variables with
+        CSV logging. Downstream RL projects skip installation and IPC work entirely.
+      </p>
+      <p class="stack"><strong>Stack:</strong> Bash, C++, Python, ns3-ai shared memory, CMake.</p>
+    </div>
+  </article>
 
   <article class="project">
     <div>
@@ -202,8 +265,8 @@
       <p>
         Designed and characterized a 4th-order shunt-first bandpass filter for the 2.3–2.5 GHz Wi-Fi
         band, using cascaded second-order sections with realistic <strong>Q = 50</strong> components
-        (explicit ESR resistors) and 50 Ω port matching. Achieved <strong>S<sub>11</sub> &lt; −10 dB
-        across the passband</strong> with low insertion loss and a loaded <strong>Q-factor of 24</strong>
+        (explicit ESR resistors) and 50 Ω port matching. Achieved <strong>S<sub>11</sub> ≤ −10 dB
+        across 2.31–2.49 GHz</strong> with low insertion loss and a loaded <strong>Q-factor of 24</strong>
         (2.4 GHz center, 100 MHz bandwidth), cross-validated by two independent solvers
         (<strong>ngspice</strong> and a <strong>MATLAB ABCD</strong> analysis) that agree to 0.01 dB.
       </p>

@@ -239,6 +239,10 @@ ul.news .date {
   background: #fff;
 }
 
+/* a second, wide figure inside a card's text column (e.g., a timing diagram) */
+.project figure.inline { margin: 14px 0 0; }
+.project figure.inline img { width: auto; max-width: 100%; }
+
 .project p { margin: 10px 0 0; font-size: 15.5px; }
 
 .badges {

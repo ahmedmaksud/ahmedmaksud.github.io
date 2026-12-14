@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Projects — Ahmed Maksud</title>
-  <meta name="description" content="Research projects by Ahmed Maksud: deep-RL TWT scheduling for IEEE 802.11ax, TWT and RF energy-harvesting co-design, over-the-air TWT on Wi-Fi HaLow hardware, SVD-CEF physical-layer security, MIMO secret-key capacity, OFDM secrecy optimization, ns-3 tools, RF filter design.">
+  <meta name="description" content="Research projects by Ahmed Maksud: deep-RL TWT scheduling for IEEE 802.11ax, TWT and RF energy-harvesting co-design, over-the-air TWT on Wi-Fi HaLow hardware, FR3 spectrum sharing with LEO satellites, SVD-CEF physical-layer security, MIMO secret-key capacity, OFDM secrecy optimization, ns-3 tools, RF filter design.">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261214">
 </head>
 <body>
 
@@ -26,7 +26,7 @@
 <main class="wrap">
 
   <h1>Projects</h1>
-  <p class="muted">Research projects with published papers, open-source code, or both, and a Wi-Fi HaLow testbed with a public demo.
+  <p class="muted">Research projects with published papers, open-source code, or both, a Wi-Fi HaLow testbed with a public demo, and a study in progress.
   Repositories include reproduction scripts (<code>reproduce_paper.py</code>, <code>run_all.sh</code>) where applicable.</p>
 
   <!-- ================= Group 1 ================= -->
@@ -117,6 +117,38 @@
     <figure>
       <a href="assets/img/twt_allocation.jpg" target="_blank" rel="noopener"><img src="assets/img/twt_allocation.jpg" alt="TWT window allocation across two beacon intervals: 16 stations grouped into service periods SP1 to SP4 within beacon interval n, with the scheduler reassigning stations into different groups and service periods in interval n+1, and CSMA/CA windows left for legacy devices" loading="lazy"></a>
     </figure>
+  </article>
+
+  <!-- ================= Group: spectrum sharing ================= -->
+  <h2>Spectrum Sharing with Satellites — Texas State (work in progress)</h2>
+
+  <article class="project noimg">
+    <div>
+      <h3>FR3 Spectrum Sharing with LEO Satellites</h3>
+      <div class="badges">
+        <span class="badge">Work in progress</span>
+      </div>
+      <p>
+        The upper mid-band (FR3) is a leading spectrum candidate for 6G, and future FR3 networks may
+        have to share it with low-Earth-orbit (LEO) broadband satellites. In an ongoing study that I
+        started at SHINe Lab, I ray-trace models of real city centers with NVIDIA Sionna RT, feeding a
+        differentiable path model in PyTorch on the lab's GPU cluster. The simulations suggest that a
+        city radiates more toward the sky than current models predict, in part because downtilted
+        beams reflect off rooftops and streets. A base station can suppress this radiation through the
+        shape of its beams, the polarization of its streams and the scheduling of its users; the open
+        question is how to use them jointly while several satellites cross the sky, at the least cost
+        to the network's own users. Simulation only so far; a manuscript is in preparation.
+      </p>
+      <figure class="clip">
+        <video style="width:100%;height:auto" controls muted loop playsinline preload="none" poster="assets/img/fr3_midtown_poster.jpg" width="1280" height="720" aria-label="Ray-traced clip of Midtown Manhattan: rooftop 6G antennas aim down at the street, part of the signal reflects up toward satellites, and every antenna in the city adds to what each satellite hears">
+          <source src="assets/video/fr3-midtown-6g-satellites-720p.mp4" type='video/mp4; codecs="avc1.64001F"'>
+          <source src="assets/video/fr3-midtown-6g-satellites-720p.webm" type='video/webm; codecs="vp9"'>
+          <a href="assets/video/fr3-midtown-6g-satellites-720p.mp4">Download the clip (MP4)</a>.
+        </video>
+        <figcaption>Midtown Manhattan, 7 GHz, ray traced with NVIDIA Sionna RT. Buildings: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.</figcaption>
+      </figure>
+      <p class="stack"><strong>Stack:</strong> Python, NVIDIA Sionna RT, PyTorch, GPU cluster.</p>
+    </div>
   </article>
 
   <!-- ================= Group 2 ================= -->

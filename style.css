@@ -228,6 +228,9 @@ ul.news .date {
 
 .project.noimg { grid-template-columns: 1fr; }
 
+/* a card never grows wider than the page column, whatever its content */
+.project > * { min-width: 0; }
+
 .project.bigfig { grid-template-columns: 1fr 314px; }  /* ~10% wider figure column */
 
 .project figure { margin: 0; align-self: center; }
@@ -242,6 +245,11 @@ ul.news .date {
 /* two figures stacked in a card's figure column */
 .project figure.pair a { display: block; }
 .project figure.pair a + a { margin-top: 12px; }
+
+/* a video clip under a card's text */
+.project figure.clip { margin: 14px 0 0; width: 100%; max-width: none; }
+.project figure.clip video { display: block; width: 100%; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; background: #000; }
+.project figure.clip figcaption { color: var(--muted); font-size: 13px; margin-top: 6px; }
 
 .project p { margin: 10px 0 0; font-size: 15.5px; }
 

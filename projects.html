@@ -41,7 +41,7 @@
       <p>
         A TWT scheduler that works in simulation still has to work on commodity radios, where the
         access point's own records cannot show whether a station keeps the schedule it was given.
-        In stock Wi-Fi HaLow software, TWT is negotiated only once, at association: the station
+        In stock Wi-Fi HaLow software, TWT is negotiated only once, at association where the station
         proposes its own schedule and keeps it for the life of the link. On SHINe Lab's IEEE 802.11ah
         testbed (Morse Micro MM6108 radios at 908 MHz; an access point and an independent passive
         sniffer on OpenWrt; six stations on FreeRTOS), I extended the TWT logic in the access point's
@@ -49,7 +49,7 @@
         schedule over the air without re-association. Every result is checked against the sniffer's
         capture, not the access point's own state. With six stations, <strong>97.5–98% of the data
         falls within its assigned service period</strong>. The ns-3-trained scheduler is now deployed
-        on the bench and under test; a walkthrough, a replay of the live dashboard and a five-minute
+        on the bench and under test. A walkthrough, a replay of the live dashboard and a five-minute
         video are on the demo page.
       </p>
       <p class="stack"><strong>Stack:</strong> Morse Micro MM6108, OpenWrt, FreeRTOS, Raspberry Pi, Python, Wireshark/tshark.</p>

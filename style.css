@@ -133,6 +133,8 @@ h3 { font-size: 1.12rem; margin: 0 0 4px; }
   margin: 2px 0 14px;
 }
 
+.hero .tagline span { white-space: nowrap; }
+
 .hero img.portrait {
   width: 190px;
   border-radius: 12px;

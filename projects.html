@@ -26,11 +26,40 @@
 <main class="wrap">
 
   <h1>Projects</h1>
-  <p class="muted">Research projects with published papers, open-source code, or both, a Wi-Fi HaLow testbed with a public demo, and a study in progress.
+  <p class="muted">Research projects with published papers, open-source code, or both; a Wi-Fi HaLow testbed with a public demo; and a study in progress.
   Repositories include reproduction scripts (<code>reproduce_paper.py</code>, <code>run_all.sh</code>) where applicable.</p>
 
   <!-- ================= Group 1 ================= -->
   <h2>Energy-Efficient Wi-Fi, from Simulation to Hardware — Texas State (2024–present)</h2>
+
+  <article class="project bigfig">
+    <div>
+      <h3>Deep-RL Target Wake Time Scheduling for IEEE 802.11ax</h3>
+      <div class="badges">
+        <a class="badge repo" href="https://github.com/ahmedmaksud/802.11ax-DRL-TWT-ICCCN26" target="_blank" rel="noopener">IEEE ICCCN 2026 ↗</a>
+        <span class="badge">$70K Comcast Innovation Fund</span>
+      </div>
+      <p>
+        Wi-Fi networks serving heterogeneous IoT and multimedia devices suffer from CSMA contention,
+        which leads to the performance anomaly and excessive energy use. Target Wake Time (TWT) improves this
+        by slicing the beacon interval into non-overlapping service periods (SPs) and assigning one or
+        more stations to each SP. However, optimal 802.11ax TWT scheduling is NP-hard
+        (about 2.8 × 10<sup>14</sup> configurations for 16 stations). To solve this, I developed an end-to-end RL
+        scheduler in an ns-3 simulator with a custom BSR Manager, Wi-Fi-stack patches for unilateral TWT,
+        a C++↔Python bridge over ns3-ai shared memory, and PPO agents (MLP and LSTM) trained on a
+        208-dimensional <em>protocol-compliant</em> observation space with a 380-configuration action
+        space and three reward presets. Against an analytical M/D/1 baseline, the scheduler achieves
+        <strong>18% more throughput with 44% less energy and 73% fewer packet drops</strong> (MLP-PPO,
+        energy preset), and its LSTM-PPO version cuts drops by <strong>77%</strong> on the queue preset. Because observations are restricted to
+        standard BSR and 802.11k statistics, the scheduler needs no new signaling or measurements from the
+        stations.
+      </p>
+      <p class="stack"><strong>Stack:</strong> C++ (ns-3 3.44), Python, Stable-Baselines3 PPO, ns3-ai shared memory, one-shot build→train→evaluate pipeline.</p>
+    </div>
+    <figure>
+      <a href="assets/img/twt_allocation.jpg" target="_blank" rel="noopener"><img src="assets/img/twt_allocation.jpg" alt="TWT window allocation across two beacon intervals: 16 stations grouped into service periods SP1 to SP4 within beacon interval n, with the scheduler reassigning stations into different groups and service periods in interval n+1, and CSMA/CA windows left for legacy devices" loading="lazy"></a>
+    </figure>
+  </article>
 
   <article class="project">
     <div>
@@ -40,19 +69,25 @@
       </div>
       <p>
         A TWT scheduler that works in simulation still has to work on commodity radios, where the
-        access point's own records cannot show whether a station keeps the schedule it was given.
-        In stock Wi-Fi HaLow software, TWT is negotiated only once, at association where the station
+        access point alone cannot verify whether a station keeps the schedule it was given.
+        Moreover, in stock Wi-Fi HaLow software, TWT is negotiated only once, at association, where the station
         proposes its own schedule and keeps it for the life of the link. On SHINe Lab's IEEE 802.11ah
         testbed (Morse Micro MM6108 radios at 908 MHz; an access point and an independent passive
-        sniffer on OpenWrt; six stations on FreeRTOS), I extended the TWT logic in the access point's
+        sniffer on OpenWrt; sixteen stations on FreeRTOS), I extended the TWT logic in the access point's
         driver and the stations' MAC library, so that the access point sets and changes each station's
         schedule over the air without re-association. Every result is checked against the sniffer's
-        capture, not the access point's own state. With six stations, <strong>97.5–98% of the data
-        falls within its assigned service period</strong>. The ns-3-trained scheduler is now deployed
-        on the bench and under test. A walkthrough, a replay of the live dashboard and a five-minute
-        video are on the demo page.
+        capture, and the stations keep to their assigned service periods with <strong>perfect compliance</strong>.
       </p>
-      <p class="stack"><strong>Stack:</strong> Morse Micro MM6108, OpenWrt, FreeRTOS, Raspberry Pi, Python, Wireshark/tshark.</p>
+      <p>
+        Training a scheduler on the hardware itself would take months, so I built a <strong>digital
+        twin</strong> of the testbed from 80 hours of its runtime data and trained a deep reinforcement
+        learning scheduler in it. Deployed straight from the twin, it sets the schedules of all sixteen
+        stations every 10.4 s, <strong>keeping their radios off most of the time at no cost in
+        throughput</strong>, and outperforms a dynamic-programming optimizer provided with prior
+        knowledge of the station traffic profiles. A walkthrough, a replay of the live dashboard and a
+        five-minute video are on the demo page.
+      </p>
+      <p class="stack"><strong>Stack:</strong> Morse Micro MM6108, OpenWrt, FreeRTOS, Raspberry Pi, Python, PyTorch (PPO), Wireshark/tshark.</p>
     </div>
     <figure>
       <a href="assets/img/halow_bench.jpg" target="_blank" rel="noopener"><img src="assets/img/halow_bench.jpg" alt="The Wi-Fi HaLow testbed, from the demo video: six stations numbered 1 to 6 at the back; in front, the access point and the sniffer with the host between them, and the live dashboard on a laptop" loading="lazy"></a>
@@ -90,35 +125,6 @@
     </figure>
   </article>
 
-  <article class="project bigfig">
-    <div>
-      <h3>Deep-RL Target Wake Time Scheduling for IEEE 802.11ax</h3>
-      <div class="badges">
-        <a class="badge repo" href="https://github.com/ahmedmaksud/802.11ax-DRL-TWT-ICCCN26" target="_blank" rel="noopener">IEEE ICCCN 2026 ↗</a>
-        <span class="badge">$70K Comcast Innovation Fund</span>
-      </div>
-      <p>
-        Wi-Fi networks serving heterogeneous IoT and multimedia devices suffer from CSMA contention,
-        which leads to the performance anomaly and excessive energy use. Target Wake Time (TWT) improves this
-        by slicing the beacon interval into non-overlapping service periods (SPs) and assigning one or
-        more stations to each SP. However, optimal 802.11ax TWT scheduling is NP-hard
-        (about 2.8 × 10<sup>14</sup> configurations for 16 stations). To solve this, I developed an end-to-end RL
-        scheduler in an ns-3 simulator with a custom BSR Manager, Wi-Fi-stack patches for unilateral TWT,
-        a C++↔Python bridge over ns3-ai shared memory, and PPO agents (MLP and LSTM) trained on a
-        208-dimensional <em>protocol-compliant</em> observation space with a 380-configuration action
-        space and three reward presets. Against an analytical M/D/1 baseline:
-        <strong>−44% energy, +18% throughput, −73% packet drops</strong> (MLP-PPO, energy preset) and
-        <strong>−77% drops</strong> (LSTM-PPO, queue preset). Because observations are restricted to
-        standard BSR and 802.11k statistics, the scheduler needs no new signaling or measurements from the
-        stations.
-      </p>
-      <p class="stack"><strong>Stack:</strong> C++ (ns-3 3.44), Python, Stable-Baselines3 PPO, ns3-ai shared memory, one-shot build→train→evaluate pipeline.</p>
-    </div>
-    <figure>
-      <a href="assets/img/twt_allocation.jpg" target="_blank" rel="noopener"><img src="assets/img/twt_allocation.jpg" alt="TWT window allocation across two beacon intervals: 16 stations grouped into service periods SP1 to SP4 within beacon interval n, with the scheduler reassigning stations into different groups and service periods in interval n+1, and CSMA/CA windows left for legacy devices" loading="lazy"></a>
-    </figure>
-  </article>
-
   <!-- ================= Group: spectrum sharing ================= -->
   <h2>Spectrum Sharing with Satellites — Texas State (work in progress)</h2>
 
@@ -132,12 +138,11 @@
         The upper mid-band (FR3) is a leading spectrum candidate for 6G, and future FR3 networks may
         have to share it with low-Earth-orbit (LEO) broadband satellites. In an ongoing study that I
         started at SHINe Lab, I ray-trace models of real city centers with NVIDIA Sionna RT, feeding a
-        differentiable path model in PyTorch on the lab's GPU cluster. The simulations suggest that a
-        city radiates more toward the sky than current models predict, in part because downtilted
-        beams reflect off rooftops and streets. A base station can suppress this radiation through the
-        shape of its beams, the polarization of its streams and the scheduling of its users; the open
-        question is how to use them jointly while several satellites cross the sky, at the least cost
-        to the network's own users.
+        differentiable path model in PyTorch on the lab's GPU cluster. Simulations of 27 real cities suggest that a
+        city radiates around 5 dB more toward the sky than current models predict, much of it scattered
+        off walls and roofs. I am now testing remedies such as satellite-aware beamforming, larger antenna arrays
+        and lower transmit power at the same data rate, with the aim of protecting the satellites
+        without slowing the network's own users.
       </p>
       <figure class="clip">
         <video style="width:100%;height:auto" controls muted loop playsinline preload="none" poster="assets/img/fr3_midtown_poster.jpg" width="1280" height="720" aria-label="Ray-traced clip of Midtown Manhattan: rooftop 6G antennas aim down at the street, part of the signal reflects up toward satellites, and every antenna in the city adds to what each satellite hears">
@@ -175,7 +180,7 @@
         encryption</strong> (symbol and constellation hiding, provably robust against ML-equipped
         eavesdroppers); and (2) <strong>secret-key generation via encryption-before-quantization</strong>
         with adaptive fractional quantization. Against direct quantization, key generation achieved a
-        <strong>20 dB BER improvement</strong> under RF impairments and a <strong>10x lower key error
+        <strong>20 dB BER improvement</strong> and a <strong>10x lower key error
         rate</strong> at 30 dB SNR, and its keys <strong>passed NIST randomness tests</strong>.
       </p>
       <p class="stack"><strong>Stack:</strong> Python, MATLAB, multipath/Rician channel models, NIST test suite, Reed-Solomon ECC.</p>
@@ -204,7 +209,7 @@
         eavesdropper has more antennas and better SNR</strong>, with analytical and Monte-Carlo results
         matching across regimes.
       </p>
-      <p class="stack"><strong>Stack:</strong> Python (NumPy), gradient/conjugate-gradient solvers, Monte-Carlo validation.</p>
+      <p class="stack"><strong>Stack:</strong> Python (NumPy), gradient descent with Armijo backtracking, Monte Carlo validation.</p>
     </div>
     <figure>
       <a href="assets/img/mimo_channel.jpg" target="_blank" rel="noopener"><img src="assets/img/mimo_channel.jpg" alt="MIMO channel model: Alice and Bob with multiple antennas exchanging probes while Eve observes" loading="lazy"></a>
@@ -220,13 +225,14 @@
         <a class="badge repo" href="https://github.com/ahmedmaksud/MC-STEEP/blob/main/MC_STEEP-poster.pdf" target="_blank" rel="noopener">Poster ↗</a>
       </div>
       <p>
-        STEEP (Secret Transmission by Echoing Encrypted Probes) achieves positive secrecy over
+        <a href="https://doi.org/10.1109/TCOMM.2025.3588569" target="_blank" rel="noopener">STEEP</a> (Secret-message Transmission by Echoing Encrypted Probes) achieves positive secrecy over
         non-reciprocal channels with no pre-shared key through two-phase signaling (probe and echo),
         but was defined only for single-carrier links, and naive OFDM extension wastes secrecy rate
         and probing power. I formulated multi-carrier STEEP against a multi-antenna eavesdropper and
-        analytically proved three optimal joint policies: (1) probe/echo carrier pairing,
-        (2) receiver-side power allocation maximizing average achievable secrecy rate, and (3) a
-        compound two-sided allocation matching that rate at lower probing power. Result: at 15 dB echo
+        proved that pairing probe and echo carriers by similar gain is optimal. I also designed two
+        power-allocation policies, evaluated by Monte Carlo simulation: receiver-side allocation that
+        maximizes the average achievable secrecy rate, and a compound two-sided allocation that matches
+        that secrecy rate at lower probing power. Result: at 15 dB echo
         power, optimal pairing alone raises the peak secrecy rate <strong>about 2.8x</strong> over
         unpaired carriers with uniform power, and <strong>about 5.1x</strong> with power allocation
         added, where the classic wiretap-channel rate is essentially zero against a multi-antenna
@@ -298,8 +304,8 @@
         Designed and characterized a 4th-order shunt-first bandpass filter for the 2.3–2.5 GHz Wi-Fi
         band, using cascaded second-order sections with realistic <strong>Q = 50</strong> components
         (explicit ESR resistors) and 50 Ω port matching. Achieved <strong>S<sub>11</sub> ≤ −10 dB
-        across 2.31–2.49 GHz</strong> with low insertion loss and a loaded <strong>Q-factor of 24</strong>
-        (2.4 GHz center, 100 MHz bandwidth), cross-validated by two independent solvers
+        across 2.31–2.49 GHz</strong> and a loaded <strong>Q-factor of about 13</strong>
+        (2.4 GHz center, 180 MHz bandwidth), cross-validated by two independent solvers
         (<strong>ngspice</strong> and a <strong>MATLAB ABCD</strong> analysis) that agree to 0.01 dB.
       </p>
       <p class="stack"><strong>Stack:</strong> ngspice, MATLAB, S-parameter analysis (ABCD).</p>
